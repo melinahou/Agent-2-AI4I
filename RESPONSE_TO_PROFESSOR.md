@@ -7,8 +7,11 @@
 
 Στο παρόν στάδιο έχουν ολοκληρωθεί ο προκαθορισμός του
 πειραματικού πρωτοκόλλου, οι έλεγχοι ακεραιότητας των δεδομένων,
-η διαμόρφωση του multi-label προβλήματος και η αξιολόγηση του
-σταθερού missingness-only baseline.
+η αξιολόγηση των missingness-only baselines, τα development
+πειράματα και η αξιολόγηση TreeSHAP έναντι των φυσικών κανόνων.
+
+Το official test παραμένει κλειδωμένο μέχρι την έγκριση
+του καθηγητή.
 
 ---
 
@@ -43,6 +46,21 @@
 
 **Αρχείο τεκμηρίωσης:** `agent2_protocol.json`.
 
+### Επαλήθευση Χρονολογικής Σειράς
+
+| Ενέργεια | Ημερομηνία και ώρα (Ελλάδα) |
+|---|---|
+| Protocol commit | 01/01/2027 20:10:34 |
+| Recorded training start | 01/01/2027 20:31:43 |
+
+Το πρωτόκολλο δημοσιεύθηκε περίπου 21 λεπτά πριν από
+την καταγεγραμμένη έναρξη της εκπαίδευσης.
+
+Η συμφωνία του δημοσιευμένου πρωτοκόλλου με το
+χρησιμοποιούμενο αρχείο επιβεβαιώθηκε μέσω SHA-256.
+
+**Αρχείο τεκμηρίωσης:**
+`agent2_development_results/protocol_commit_verification.json`.
 ---
 
 ## 2. A2.1 — Ανακατασκευή των Multi-label Fault Labels
@@ -210,63 +228,270 @@ validation folds χωρίς θετικά δείγματα συγκεκριμέν
 
 ### Παρατήρηση Καθηγητή
 
-Ο Agent 2 δεν πρέπει να αναγκάζεται να επιλέξει
-υποχρεωτικά έναν τύπο βλάβης, καθώς ο Agent 1 μπορεί
-να ενεργοποιήσει escalation και σε παρατηρήσεις χωρίς
-γνωστή βλάβη.
+Ο Agent 2 πρέπει να μπορεί να αναγνωρίζει περιπτώσεις
+χωρίς γνωστή βλάβη και περιπτώσεις αβέβαιης διάγνωσης,
+χωρίς να επιλέγει υποχρεωτικά έναν τύπο βλάβης.
 
-### Προτεινόμενη Υλοποίηση
+### Διορθώσεις που Υλοποιήθηκαν
 
-Έχουν καθοριστεί τρεις διαγνωστικές καταστάσεις:
+Δημιουργήθηκαν τέσσερις ανεξάρτητοι binary XGBoost
+classifiers ανά πειραματική διαμόρφωση.
+
+Για κάθε fault label υπολογίζεται ανεξάρτητη πιθανότητα,
+αντίστοιχο decision threshold και κατάσταση διάγνωσης.
+
+Υποστηρίζονται τρεις συνολικές καταστάσεις:
 
 - `diagnosis`
 - `no_known_fault`
 - `uncertain`
 
-Η προτεινόμενη αρχιτεκτονική αποτελείται από τέσσερις
-ανεξάρτητους binary XGBoost classifiers, επιτρέποντας
-την ταυτόχρονη ανίχνευση πολλαπλών βλαβών.
+Τα thresholds καθορίζονται αποκλειστικά μέσω των inner
+development folds, με κριτήριο το F1-score.
 
-Η υλοποίηση δεν περιλαμβάνει cost-based thresholds,
-maintenance scheduling ή αποφάσεις συντήρησης.
+Η περιοχή αβεβαιότητας βασίζεται σε decision-margin
+heuristic και δεν αποτελεί στατιστική εγγύηση κάλυψης.
 
-Η διαγνωστική διεπαφή και ο προτεινόμενος μηχανισμός
-αβεβαιότητας θα αξιολογηθούν μετά την εκπαίδευση.
+### Τελικό Αποτέλεσμα
 
-**Σημεία στον κώδικα:** Τμήματα 2.2, 4.2 και 7.1.
+Για την πειραματική διαμόρφωση PMDI engineered:
+
+| Status | Observations | True Known-Fault Cases |
+|---|---:|---:|
+| diagnosis | 265 | 214 |
+| no_known_fault | 7,594 | 8 |
+| uncertain | 137 | 50 |
+| Total | 7,996 | 272 |
+
+Το ποσοστό αβέβαιων διαγνώσεων είναι 1.71%.
+
+Οι οκτώ περιπτώσεις γνωστής βλάβης με κατάσταση
+`no_known_fault` καταγράφονται ως περιορισμός του
+διαγνωστικού μηχανισμού.
+
+Δεν εφαρμόστηκε βελτιστοποίηση βάσει κόστους.
+
+**Σημεία στον κώδικα:** Τμήματα 2.2, 4.2, 6.2 και 7.1.
+
+**Αρχεία τεκμηρίωσης:**
+
+- `agent2_development_results/diagnostic_status_counts.csv`
+- `agent2_development_results/development_agent2_JSON_examples.json`
 
 ---
 
-## 6. Προετοιμασία των Πειραμάτων Model Development
+## 6. Development Model Experiments
 
-Έχουν καθοριστεί τέσσερις πειραματικές διαμορφώσεις:
+### Παρατήρηση Καθηγητή
+
+Απαιτείται συγκριτική αξιολόγηση των δεδομένων με
+ελλιπείς και πλήρεις μετρήσεις, χρησιμοποιώντας τόσο
+τα αρχικά όσο και τα engineered features.
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+Εκπαιδεύτηκαν τέσσερις πειραματικές διαμορφώσεις:
 
 | Configuration | Measurements | Features |
-|---|---|---|
+|---|---|---:|
 | PMDI raw | Partial | 6 |
 | PMDI engineered | Partial | 9 |
 | Complete raw | Complete | 6 |
 | Complete engineered | Complete | 9 |
 
-Οι διαμορφώσεις χρησιμοποιούν τις ίδιες επιλέξιμες
-παρατηρήσεις, τα ίδια labels και τα ίδια grouped folds.
+Χρησιμοποιήθηκαν οι ίδιες επιλέξιμες παρατηρήσεις,
+τα ίδια fault labels και τα ίδια grouped folds.
 
-Έχουν επίσης προετοιμαστεί οι διαδικασίες:
+Η εκπαίδευση, η probability calibration και η επιλογή
+των decision thresholds πραγματοποιήθηκαν αποκλειστικά
+στο development set.
 
-- XGBoost model training.
-- Probability calibration και threshold selection.
-- TreeSHAP analysis.
-- Physical fault-rule agreement.
-- Statistical evaluation και paired baseline comparisons.
+### 6.1 Συγκριτικά Αποτελέσματα
 
-Οι παραπάνω διαδικασίες δεν έχουν ακόμη εκτελεστεί
-στα πραγματικά δεδομένα.
+| Method | Macro-F1 | Macro AP | Exact Match |
+|---|---:|---:|---:|
+| Fixed missingness-only baseline | 0.0434 | 0.0226 | 0.0278 |
+| Learned PMDI mask baseline | 0.0498 | 0.0241 | 0.0248 |
+| Complete-data prevalence baseline | 0.0180 | 0.0088 | 0.0000 |
+| PMDI raw | 0.6903 | 0.7273 | 0.9766 |
+| PMDI engineered | 0.7724 | 0.7717 | 0.9836 |
+| Complete raw | 0.6252 | 0.6448 | 0.9505 |
+| Complete engineered | 0.7009 | 0.7401 | 0.9490 |
 
-**Σημεία στον κώδικα:** Parts 3–7.
+Η διαμόρφωση PMDI engineered παρουσιάζει το υψηλότερο
+Macro-F1 και Macro Average Precision.
+
+Όλες οι διαμορφώσεις XGBoost παρουσιάζουν σαφή βελτίωση
+έναντι των missingness-only baselines ως προς τις
+συγκεκριμένες μετρικές.
+
+Η βελτίωση δεν αποδεικνύει ότι η επίδραση του informative
+missingness έχει εξαλειφθεί.
+
+### 6.2 Στατιστική Αξιολόγηση
+
+Πραγματοποιήθηκαν 2,000 System-level bootstrap
+repetitions με random seed 42.
+
+| Configuration | Macro-F1 95% CI |
+|---|---:|
+| Fixed missingness-only baseline | 0.0326–0.0543 |
+| Learned PMDI mask baseline | 0.0390–0.0607 |
+| Complete-data prevalence baseline | 0.0138–0.0225 |
+| PMDI raw | 0.6298–0.7314 |
+| PMDI engineered | 0.7430–0.7999 |
+| Complete raw | 0.5768–0.6597 |
+| Complete engineered | 0.6736–0.7225 |
+
+Τα paired confidence intervals για τις συνολικές
+βελτιώσεις Macro-F1 και Macro AP έναντι των αντίστοιχων
+baselines βρίσκονται εξ ολοκλήρου πάνω από το μηδέν.
+
+### 6.3 Αξιολόγηση ανά Τύπο Βλάβης
+
+| Method | TWF F1 | HDF F1 | PWF F1 | OSF F1 |
+|---|---:|---:|---:|---:|
+| Fixed missingness-only baseline | 0.0000 | 0.0629 | 0.0515 | 0.0590 |
+| Learned PMDI mask baseline | 0.0258 | 0.0629 | 0.0515 | 0.0590 |
+| Complete-data prevalence baseline | 0.0088 | 0.0242 | 0.0191 | 0.0198 |
+| PMDI raw | 0.2933 | 0.7039 | 0.8447 | 0.9193 |
+| PMDI engineered | 0.2667 | 0.9412 | 0.9241 | 0.9576 |
+| Complete raw | 0.0973 | 0.7619 | 0.7931 | 0.8485 |
+| Complete engineered | 0.0837 | 0.9436 | 0.8659 | 0.9103 |
+
+Η διάγνωση των HDF, PWF και OSF είναι σημαντικά
+αποτελεσματικότερη από τη διάγνωση της TWF.
+
+Η TWF παραμένει η δυσκολότερη κατηγορία, λόγω της
+στοχαστικής φύσης της και του μικρού αριθμού θετικών
+παρατηρήσεων.
+
+Οι πλήρεις μετρικές precision, recall, F1-score και
+PR-AUC για κάθε label και διαμόρφωση παρέχονται στο
+`per_label_comparison.csv`.
+
+### 6.4 Επιστημονικές Διευκρινίσεις
+
+Τα αποτελέσματα των engineered features δείχνουν
+βελτίωση του Macro-F1 τόσο στο PMDI όσο και στο
+complete dataset.
+
+Ωστόσο, λόγω της έντονης ανισορροπίας των labels,
+το exact match δεν επαρκεί ως μοναδική μετρική.
+
+Σε έναν πρόσθετο περιγραφικό έλεγχο, η πρόβλεψη
+απουσίας γνωστής βλάβης σε όλες τις παρατηρήσεις
+θα οδηγούσε σε exact match 96.60%, χωρίς ανίχνευση
+των θετικών fault labels.
+
+Ο έλεγχος αυτός δεν χρησιμοποιήθηκε για επιλογή
+μοντέλου ή τροποποίηση του πρωτοκόλλου.
+
+Δεν έχει ακόμη πραγματοποιηθεί οριστική επιλογή
+και freezing του τελικού διαγνωστικού μοντέλου.
+
+**Σημεία στον κώδικα:** Τμήματα 4.2, 5.2 και 6.1–6.2.
+
+**Αρχεία τεκμηρίωσης:**
+
+- `agent2_development_results/overall_comparison.csv`
+- `agent2_development_results/per_label_comparison.csv`
+- `agent2_development_results/development_metrics_95CI.csv`
+- `agent2_development_results/paired_baseline_differences.csv`
 
 ---
 
-## 7. Συνολική Κατάσταση της Revision 11 — Initial Audit
+## 7. TreeSHAP και Συμφωνία με τους Φυσικούς Κανόνες
+
+### Παρατήρηση Καθηγητή
+
+Απαιτείται αξιολόγηση του κατά πόσο τα χαρακτηριστικά
+με τη μεγαλύτερη συνεισφορά SHAP αντιστοιχούν στους
+γνωστούς φυσικούς κανόνες των βλαβών.
+
+Η αξιολόγηση πρέπει να πραγματοποιείται χωριστά για
+σωστές και λανθασμένες διαγνώσεις.
+
+### Διορθώσεις που Υλοποιήθηκαν
+
+- Υπολογίστηκαν TreeSHAP contributions αποκλειστικά
+  στις outer-validation παρατηρήσεις.
+- Καταγράφηκαν τα τρία σημαντικότερα χαρακτηριστικά
+  ανά παρατήρηση και fault classifier.
+- Ελέγχθηκε η συμφωνία τους με τα χαρακτηριστικά
+  των αντίστοιχων φυσικών κανόνων.
+- Ελέγχθηκε χωριστά η πραγματική ικανοποίηση
+  του φυσικού κανόνα.
+- Διαχωρίστηκαν οι περιπτώσεις TP, FP, TN και FN.
+- Οι περιπτώσεις μη διαθέσιμων απαιτούμενων μετρήσεων
+  καταγράφηκαν ως `not_evaluable`.
+
+### 7.1 Αποτελέσματα TreeSHAP
+
+Εξήχθησαν συνολικά 127,936 fault-specific explanations.
+
+Για τη διαμόρφωση Complete engineered:
+
+| Fault | TP Count | TP Feature Relevance | FP Count | FP Feature Relevance |
+|---|---:|---:|---:|---:|
+| TWF | 17 | 33.3% | 354 | 32.9% |
+| HDF | 92 | 92.4% | 5 | 100.0% |
+| PWF | 71 | 57.7% | 16 | 70.8% |
+| OSF | 71 | 82.2% | 5 | 80.0% |
+
+Το feature relevance εκφράζει το μέσο ποσοστό
+των τριών σημαντικότερων χαρακτηριστικών SHAP
+που σχετίζονται με τον αντίστοιχο φυσικό κανόνα.
+
+### 7.2 Ικανοποίηση Φυσικών Κανόνων
+
+| Fault | True Positives Satisfying Rule | False Positives Satisfying Rule |
+|---|---:|---:|
+| HDF | 92/92 | 0/5 |
+| PWF | 71/71 | 0/16 |
+| OSF | 71/71 | 0/5 |
+
+Στη διαμόρφωση Complete engineered, οι φυσικοί κανόνες
+των HDF, PWF και OSF ικανοποιούνται σε όλες τις
+αντίστοιχες true-positive περιπτώσεις.
+
+Παράλληλα, η υψηλή συνάφεια των SHAP features σε
+false-positive περιπτώσεις δείχνει ότι η συναφής
+εξήγηση δεν εγγυάται σωστή διάγνωση.
+
+### 7.3 Ανάλυση της TWF
+
+Στο πλήρες development dataset, 646 παρατηρήσεις
+βρίσκονται στη ζώνη φθοράς 200–240 λεπτών.
+
+Μόνο 32 από αυτές περιλαμβάνουν πραγματική TWF.
+
+Το εύρημα συμφωνεί με τη στοχαστική φύση της βλάβης
+και εξηγεί τον αυξημένο αριθμό false positives.
+
+Η ζώνη φθοράς αντιμετωπίζεται ως περιοχή κινδύνου
+και όχι ως ντετερμινιστικός φυσικός κανόνας.
+
+### Τελικό Αποτέλεσμα
+
+Η αξιολόγηση TreeSHAP ολοκληρώθηκε για όλες τις
+πειραματικές διαμορφώσεις.
+
+Τα αποτελέσματα επιβεβαιώνουν τη συσχέτιση των
+διαγνωστικών εξηγήσεων με χαρακτηριστικά των φυσικών
+κανόνων, χωρίς να τεκμηριώνουν αιτιώδεις σχέσεις.
+
+**Σημεία στον κώδικα:** Τμήματα 5.1–5.2 και 6.3.
+
+**Αρχεία τεκμηρίωσης:**
+
+- `agent2_development_results/development_TreeSHAP_top3.csv`
+- `agent2_development_results/SHAP_rule_agreement.csv`
+- `agent2_development_results/TWF_wear_risk_audit.csv`
+
+---
+
+## 8. Συνολική Κατάσταση της Revision 11
 
 | Παραδοτέο | Κατάσταση |
 |---|---|
@@ -274,18 +499,23 @@ maintenance scheduling ή αποφάσεις συντήρησης.
 | Repository organization | COMPLETED |
 | Dataset integrity audit | COMPLETED |
 | Multi-label fault reconstruction | COMPLETED |
-| Missingness-only fixed baseline | COMPLETED |
+| Missingness-only baselines | COMPLETED |
 | Feature validation | COMPLETED |
 | Grouped fold validation | COMPLETED |
-| Model development experiments | PENDING |
-| TreeSHAP evaluation | PENDING |
+| Development model experiments | COMPLETED |
+| Statistical evaluation | COMPLETED |
+| TreeSHAP και physical rule agreement | COMPLETED |
+| Diagnostic output examples | COMPLETED |
 | Official test evaluation | LOCKED |
 
-Τα εξαγόμενα αποτελέσματα επαληθεύτηκαν μέσω SHA-256
-integrity checks (24/24).
+Τα εξαγόμενα development αποτελέσματα περιλαμβάνουν
+51 αρχεία και 50/50 επιτυχείς SHA-256 integrity checks.
 
-Δεν έχει πραγματοποιηθεί εκπαίδευση XGBoost μοντέλων
-ή επίσημη αξιολόγηση του Agent 2 στο test set.
+Επιβεβαιώθηκε ότι οι προβλέψεις και οι εξηγήσεις
+αφορούν αποκλειστικά τα 96 development Systems.
 
-Το official test θα αξιολογηθεί μετά την ολοκλήρωση
-του development και την έγκριση του καθηγητή.
+Δεν έχει πραγματοποιηθεί επίσημη αξιολόγηση στο test set,
+οριστικό model freezing ή βελτιστοποίηση βάσει κόστους.
+
+Η περαιτέρω ανάπτυξη και η επίσημη αξιολόγηση του Agent 2
+παραμένουν σε αναμονή της έγκρισης του καθηγητή.
