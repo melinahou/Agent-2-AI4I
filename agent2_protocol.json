@@ -1,0 +1,134 @@
+{
+  "protocol_version": "1.0",
+  "revision": "R11",
+  "status": "Proposed pre-registration; review and commit before any Agent 2 model training",
+  "scope": {
+    "dataset": "AI4I 2020 / AI4I-PMDI only",
+    "task": "Multi-label fault diagnosis",
+    "targets": ["TWF", "HDF", "PWF", "OSF"],
+    "model": "Four independent binary XGBoost classifiers",
+    "explainability": "TreeSHAP per label",
+    "excluded_from_scope": ["RNF diagnosis", "Maintenance cost optimisation", "Maintenance scheduling", "Maintenance priority ranking", "C-MAPSS fault diagnosis"]
+  },
+  "data": {
+    "pmdi_source": "https://github.com/melinahou/Agent_1/blob/main/Data/AI4I-PMDI.csv",
+    "pmdi_blob_sha": "c76b843a1fbd73a0c99784839a61f2305bce5e61",
+    "original_source": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+    "original_doi": "10.24432/C5HS5C",
+    "join_key": "UDI",
+    "join_validation": "Require 10000 unique UDIs in each source and a one-to-one join with no unmatched rows. Verify sensor units and Type consistency for observed values. Stop on any mismatch.",
+    "label_source": "Original AI4I binary fault columns; never derive targets from PMDI Diagnostic",
+    "rnf_policy": "For the primary comparison, reproduce Agent 1 row eligibility: exclude PMDI Diagnostic == Random Failures. RNF is never a prediction target or input. Audit whether this legacy exclusion removes any original known-fault positives, and report any differences between original RNF labels and the legacy mask. Resolve any conflict with the supervisor before fitting.",
+    "multiple_fault_audit": "Count simultaneous original known faults and all original fault combinations including RNF, before and after the legacy exclusion. Reconcile the supervisor's reported 23 multiple-fault cases; do not force counts to agree. Show PMDI single-label versus original multi-label counts and missingness patterns. Only structural whole-dataset checks and aggregate label-count reconciliation are allowed before test release; row-level diagnostic analysis is restricted to development.",
+    "provenance": "Record file SHA-256, column mapping, row counts, exclusions, software versions and split manifest."
+  },
+  "split": {
+    "group": "System",
+    "source_notebook": "https://github.com/melinahou/Agent_1/blob/main/pipeline_Agent1.ipynb",
+    "source_notebook_blob_sha": "19c2e1c33ef109b81b087a86c2b4d5cb8d8e9462",
+    "original_method": "GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=42)",
+    "development_systems": [1,2,3,5,6,7,8,9,12,13,14,15,16,17,19,20,21,22,23,24,25,27,28,29,30,32,33,34,35,37,38,39,41,42,43,46,48,49,50,51,52,53,54,56,57,58,59,60,61,63,66,67,68,69,71,72,74,75,76,77,78,79,80,81,82,83,84,85,86,87,90,92,93,94,95,96,97,98,99,100,101,102,103,105,106,108,110,111,112,113,114,115,116,117,118,119],
+    "held_out_test_systems": [0,4,10,11,18,26,31,36,40,44,45,47,55,62,64,65,70,73,88,89,91,104,107,109],
+    "legacy_expected_row_counts": {"development": 7996, "test": 1985},
+    "test_release": "No test inference, test performance, test SHAP analysis, model selection, calibration or threshold selection using held-out systems until the supervisor approves the development results and the final configuration is frozen."
+  },
+  "feature_contract": {
+    "raw": ["Type", "Air_temperature_K", "Process_temperature_K", "Rotational_speed_rpm", "Torque_Nm", "Tool_wear_min"],
+    "type_encoding": {"L": 0, "M": 1, "H": 2},
+    "engineered": {
+      "Power_W": "2 * pi * Rotational_speed_rpm * Torque_Nm / 60",
+      "Temp_diff_K": "Process_temperature_K - Air_temperature_K",
+      "Torque_x_Wear": "Torque_Nm * Tool_wear_min"
+    },
+    "excluded_inputs": ["UDI", "Product ID", "System", "Control", "Date", "Diagnostic", "Machine failure", "RNF", "TWF", "HDF", "PWF", "OSF"],
+    "missing_values": "Preserve genuine missing inputs as NaN. Any engineered feature is NaN if a required source is missing. Use native XGBoost missing-value handling; no imputation, artificial missingness, oversampling or explicit missingness indicators in the primary models."
+  },
+  "paired_experiments": [
+    {"id": "PMDI_raw", "sensors": "PMDI observed values", "features": "raw"},
+    {"id": "PMDI_engineered", "sensors": "PMDI observed values", "features": "raw + engineered"},
+    {"id": "complete_raw", "sensors": "Original complete AI4I values", "features": "raw"},
+    {"id": "complete_engineered", "sensors": "Original complete AI4I values", "features": "raw + engineered"}
+  ],
+  "comparison_contract": "Same eligible UDIs, original targets, group splits, metric definitions and evaluation procedure for all four experiments. Complete-data models must not receive PMDI missingness information.",
+  "missingness_baseline": {
+    "purpose": "Quantify how much diagnosis is explained by the inspection-dependent sensor acquisition pattern rather than observed sensor values.",
+    "historical_reference": "R11 reports approximately 87% of 330 historical fault cases explained by sensor availability. Reproduce the exact numerator and denominator and distinguish this conditional historical result from multi-label metrics.",
+    "fixed_rule": {
+      "HDF": "Temperature channels and rotational speed observed in the HDF acquisition pattern",
+      "PWF": "Rotational speed and torque observed in the PWF acquisition pattern",
+      "OSF": "Torque and tool wear observed in the OSF acquisition pattern",
+      "TWF": "No independent fixed missingness rule"
+    },
+    "rule_implementation": "Audit exact patterns first on development. Evaluate the fixed rule against all eligible development rows, including no-known-fault rows, and separately reproduce the historical fault-only calculation. Document how overlapping and unmatched patterns are handled; unmatched patterns predict no known fault.",
+    "probability_baseline": "For each observed-sensor mask and label, estimate (positive_count + 1)/(pattern_count + 2) from the fitting fold only. Use the same smoothed overall training prevalence for unseen masks. The mask-only probability baseline shares the outer folds and threshold-selection protocol of the XGBoost models. In complete-data comparisons, report this PMDI-mask baseline as a paired inspection-information reference, not as a feature of the complete-data model; a constant-mask prevalence baseline is the complete-data mask-only comparator.",
+    "reporting": "Include the mask-only baseline in every comparative performance table. Report paired improvements and uncertainty; do not claim superiority when unsupported."
+  },
+  "development_validation": {
+    "outer_folds": 3,
+    "inner_folds_preferred": 3,
+    "inner_folds_fallback": 2,
+    "seed": 42,
+    "fold_construction": "On development groups only, generate up to 10000 deterministic random permutations of sorted System IDs (numpy default_rng, seed 42). Split each permutation into near-equal group counts. Retain candidates in which every training and validation partition contains both classes for all four labels. Select the candidate with the smallest sum of squared relative deviations from expected validation row counts and per-label positive counts; break ties by candidate order. Use this same procedure within each outer training partition for inner folds. Freeze and save the selected System IDs. If no valid outer split or valid inner split after the predefined fallback exists, stop and document the limitation.",
+    "model_parameters": {
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "tree_method": "hist",
+      "n_estimators": 200,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 1.0,
+      "min_child_weight": 1,
+      "reg_lambda": 1,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "model_selection": "Start with identical fixed model settings per label and experiment. Generate outer out-of-fold predictions. If further tuning is necessary, record a protocol amendment before that run and confine it to development. Select the configuration on development evidence only; freeze it before requesting test release.",
+    "probability_calibration": "Fit per-label sigmoid calibration on inner cross-fitted predictions within each outer training set (logit of clipped predicted probability, logistic regression). Apply the calibrator to the outer-holdout predictions. Fit final calibrators on grouped development OOF predictions after configuration selection. Report Brier score and reliability diagnostics alongside raw versus calibrated probabilities; do not claim calibration quality without evidence.",
+    "thresholds": "Select per-label hard thresholds by maximal F1 on inner OOF scores, including all eligible rows; when tied, use the larger threshold. Select final thresholds from development OOF scores only. Apply identical threshold-selection procedure to probability baseline and models. No cost-based thresholds.",
+    "uncertainty_policy": "Proposed development-only diagnostic abstention policy: around each hard threshold, define an ambiguity interval by multiplying and dividing threshold odds by 2. Clamp thresholds away from 0 and 1 before converting to odds. A label below its lower boundary is negative, above its upper boundary is positive, otherwise uncertain. Overall status is uncertain if any label is uncertain, diagnosis if otherwise at least one label is positive, and no_known_fault if all four labels are negative. Preserve confident positive labels even if overall status is uncertain. This is a decision-margin heuristic, not a conformal or statistical coverage guarantee.",
+    "metrics": ["Per-label precision", "Per-label recall", "Per-label F1", "Per-label PR-AUC (average precision)", "Macro-F1", "Exact match (all four hard labels)", "Uncertain fraction", "Diagnostic coverage", "Per-label Brier score"],
+    "metric_population": "Compute primary hard-label metrics on all eligible outer OOF rows, not just confidently diagnosed rows or true fault cases. Report abstention and status metrics separately. Additional Agent 1 escalation-subset evaluation is deferred until the held-out test is released.",
+    "confidence_intervals": "95% percentile cluster bootstrap using System as resampling unit, 2000 repetitions, seed 42. For paired comparisons draw identical System samples for all methods. Skip and count undefined metric replicates; disclose valid replicate counts and any rare-label limitations."
+  },
+  "physical_rules": {
+    "HDF": "Temp_diff_K < 8.6 AND Rotational_speed_rpm < 1380",
+    "PWF": "Power_W < 3500 OR Power_W > 9000",
+    "OSF": "Torque_x_Wear > 11000 (L), > 12000 (M), or > 13000 (H)",
+    "TWF": "Tool wear between 200 and 240 minutes defines a risk region, not a deterministic failure rule; timing is stochastic."
+  },
+  "explainability": {
+    "method": "TreeSHAP on the raw model margin for each binary classifier; rank the three largest absolute SHAP contributions and retain signed contributions.",
+    "rule_relevant_features": {
+      "HDF": ["Air_temperature_K", "Process_temperature_K", "Rotational_speed_rpm", "Temp_diff_K"],
+      "PWF": ["Rotational_speed_rpm", "Torque_Nm", "Power_W"],
+      "OSF": ["Type", "Torque_Nm", "Tool_wear_min", "Torque_x_Wear"],
+      "TWF": ["Tool_wear_min"]
+    },
+    "agreement": "Report top-three overlap with rule-relevant features, and separately whether the physical predicate is satisfied when required sensor values are observed. Mark missing-input rules not_evaluable. For TWF, report wear-region consistency rather than deterministic agreement. SHAP relevance is not proof of causal or physical agreement.",
+    "evaluation": "Use outer-validation explanations; report true positives, false positives, false negatives and true negatives separately by fault, with sample counts. Identify explanations involving missing inputs separately from observed-value evidence."
+  },
+  "agent_interface": {
+    "input": "Eligible AI4I sensor observation and Type, optionally routed by Agent 1; identifiers are metadata only.",
+    "output": {
+      "faults": "Per-label calibrated probability, hard decision, diagnostic status, threshold, top-three SHAP contributions and physical-rule agreement",
+      "overall_status": ["diagnosis", "no_known_fault", "uncertain"]
+    },
+    "no_forced_fault": "An Agent 1 escalation does not imply that a known fault is present.",
+    "agent3_boundary": "No maintenance action, cost threshold, scheduling or priority decision is emitted by Agent 2."
+  },
+  "deliverables_before_test_release": [
+    "Committed protocol and frozen split manifest",
+    "UDI join, label, multiple-fault and missingness audits",
+    "Group-fold validation and label support counts",
+    "Four paired development experiment results with missingness-only baselines and confidence intervals",
+    "Development TreeSHAP and physical-rule agreement report",
+    "RESPONSE_TO_PROFESSOR.md and explicit supervisor approval before final test evaluation"
+  ],
+  "references": [
+    {"source": "UCI AI4I 2020 Predictive Maintenance Dataset", "doi": "10.24432/C5HS5C"},
+    {"source": "Lebbie et al. (2026), Hidden Faults Under Partial Sensor Acquisition: Revisiting the AI4I-PMDI Benchmark and the Value of Machine History", "doi": "10.58970/JSR.1258"},
+    {"source": "Supervisor feedback, Melina_Thesis_Revision_11_Agent2.docx"}
+  ],
+  "amendments": "All changes to this protocol must be dated, justified and committed before the affected experiment, with the held-out test remaining locked."
+}
