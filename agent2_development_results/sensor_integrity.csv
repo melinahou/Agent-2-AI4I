@@ -1,0 +1,6 @@
+sensor,observed_count,missing_count,observed_value_mismatches
+Air_temperature_K,3437,6563,0
+Process_temperature_K,3437,6563,0
+Rotational_speed_rpm,6679,3321,0
+Torque_Nm,6563,3437,0
+Tool_wear_min,3321,6679,0

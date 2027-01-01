@@ -1,0 +1,15 @@
+{
+  "PMDI": {
+    "url": "https://raw.githubusercontent.com/melinahou/Agent_1/main/Data/AI4I-PMDI.csv",
+    "git_blob_sha": "c76b843a1fbd73a0c99784839a61f2305bce5e61",
+    "sha256": "2ae51bb76df2ac57edab8a3e1deb749b5795cc140af5b7121e99e01868f705a0",
+    "rows": 10000
+  },
+  "original_AI4I": {
+    "url": "https://archive.ics.uci.edu/static/public/601/ai4i%2B2020%2Bpredictive%2Bmaintenance%2Bdataset.zip",
+    "doi": "10.24432/C5HS5C",
+    "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+    "rows": 10000
+  },
+  "protocol_sha256": "073d2142a6f3b15e25f86b0eb50ef8dcdd0bbad9d224cf382b72a354705f1b27"
+}

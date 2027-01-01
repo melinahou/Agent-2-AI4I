@@ -1,0 +1,18 @@
+UDI,System,Diagnostic,mask,TWF,HDF,PWF,OSF,RNF,known_fault_count
+1325,15,Overstrain Failure,00011,0,0,1,1,0,2
+1497,17,Overstrain Failure,00011,0,0,1,1,0,2
+3944,46,Overstrain Failure,00011,0,0,1,1,0,2
+4255,50,Power Failure,00110,0,1,1,0,0,2
+4343,51,Power Failure,00110,0,1,1,0,0,2
+4371,51,Overstrain Failure,00011,0,1,0,1,0,2
+4384,51,Overstrain Failure,00011,0,1,0,1,0,2
+4418,52,Power Failure,00110,0,1,1,0,0,2
+4463,52,Overstrain Failure,00011,0,1,0,1,0,2
+4643,54,Overstrain Failure,00011,0,1,0,1,0,2
+4644,54,Overstrain Failure,00011,0,1,0,1,0,2
+5395,63,Overstrain Failure,00011,0,0,1,1,0,2
+5402,63,Overstrain Failure,00011,1,0,0,1,0,2
+5910,69,Overstrain Failure,00011,1,0,1,1,0,3
+7084,83,Overstrain Failure,00011,0,0,1,1,0,2
+8927,105,Overstrain Failure,00011,0,0,1,1,0,2
+9975,118,Overstrain Failure,00011,0,0,1,1,0,2

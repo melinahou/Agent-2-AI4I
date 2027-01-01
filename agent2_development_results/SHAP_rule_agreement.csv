@@ -1,0 +1,97 @@
+method,label,outcome,n,top3_rule_relevant_hit_fraction,top3_rule_relevant_fraction,top3_observed_rule_relevant_hit_fraction,any_missing_top3_fraction,rule_evaluable_n,rule_positive_fraction_among_evaluable,rule_meaning
+PMDI_raw,TWF,TP,22,1.0,0.33333333333333326,1.0,0.0,22,0.9545454545454546,wear-risk region only
+PMDI_raw,TWF,FP,93,1.0,0.3333333333333333,1.0,0.0,93,0.978494623655914,wear-risk region only
+PMDI_raw,TWF,FN,13,1.0,0.3333333333333333,1.0,0.0,13,0.8461538461538461,wear-risk region only
+PMDI_raw,TWF,TN,7868,1.0,0.33333333333333326,0.31837824097610573,0.6816217590238942,2505,0.05389221556886228,wear-risk region only
+PMDI_raw,TWF,correct,7890,1.0,0.33333333333333326,0.32027883396704687,0.6797211660329531,2527,0.061733280569845665,wear-risk region only
+PMDI_raw,TWF,incorrect,106,1.0,0.33333333333333337,1.0,0.0,106,0.9622641509433962,wear-risk region only
+PMDI_raw,HDF,TP,63,1.0,0.9735449735449735,1.0,0.0,63,1.0,physical predicate
+PMDI_raw,HDF,FP,18,1.0,0.8888888888888888,0.8888888888888888,0.2222222222222222,15,0.0,physical predicate
+PMDI_raw,HDF,FN,35,1.0,0.9142857142857143,0.8285714285714286,0.22857142857142856,27,1.0,physical predicate
+PMDI_raw,HDF,TN,7880,1.0,0.7946700507614212,0.6531725888324873,0.6876903553299493,2657,0.0,physical predicate
+PMDI_raw,HDF,correct,7943,1.0,0.7960887993621217,0.6559234546141256,0.682235931008435,2720,0.023161764705882354,physical predicate
+PMDI_raw,HDF,incorrect,53,1.0,0.9056603773584906,0.8490566037735849,0.22641509433962265,42,0.6428571428571429,physical predicate
+PMDI_raw,PWF,TP,68,1.0,0.6617647058823527,1.0,0.8529411764705882,65,1.0,physical predicate
+PMDI_raw,PWF,FP,16,1.0,0.6666666666666666,1.0,0.9375,8,0.0,physical predicate
+PMDI_raw,PWF,FN,9,1.0,0.6666666666666666,1.0,0.7777777777777778,4,1.0,physical predicate
+PMDI_raw,PWF,TN,7903,1.0,0.6107385381078915,0.9100341642414274,0.8396811337466785,2524,0.0,physical predicate
+PMDI_raw,PWF,correct,7971,1.0,0.6111738384978881,0.9108016560030109,0.8397942541713712,2589,0.025106218617226728,physical predicate
+PMDI_raw,PWF,incorrect,25,1.0,0.6666666666666667,1.0,0.88,12,0.3333333333333333,physical predicate
+PMDI_raw,OSF,TP,74,1.0,1.0,1.0,0.0,74,1.0,physical predicate
+PMDI_raw,OSF,FP,7,1.0,1.0,1.0,0.0,7,0.0,physical predicate
+PMDI_raw,OSF,FN,6,1.0,1.0,1.0,0.0,6,1.0,physical predicate
+PMDI_raw,OSF,TN,7909,1.0,1.0,1.0,0.6780882538879758,2546,0.0,physical predicate
+PMDI_raw,OSF,correct,7983,1.0,1.0,1.0,0.6718025804835275,2620,0.028244274809160305,physical predicate
+PMDI_raw,OSF,incorrect,13,1.0,1.0,1.0,0.0,13,0.46153846153846156,physical predicate
+PMDI_engineered,TWF,TP,20,1.0,0.33333333333333326,1.0,0.0,20,0.95,wear-risk region only
+PMDI_engineered,TWF,FP,95,1.0,0.33333333333333326,1.0,0.0,95,0.968421052631579,wear-risk region only
+PMDI_engineered,TWF,FN,15,1.0,0.33333333333333326,1.0,0.0,15,0.8666666666666667,wear-risk region only
+PMDI_engineered,TWF,TN,7866,1.0,0.33333333333333326,0.3182049326214086,0.6817950673785914,2503,0.053535757091490214,wear-risk region only
+PMDI_engineered,TWF,correct,7886,1.0,0.33333333333333326,0.3199340603601319,0.6800659396398682,2523,0.06064209274673008,wear-risk region only
+PMDI_engineered,TWF,incorrect,110,1.0,0.3333333333333334,1.0,0.0,110,0.9545454545454546,wear-risk region only
+PMDI_engineered,HDF,TP,88,1.0,0.8977272727272727,1.0,0.3068181818181818,88,1.0,physical predicate
+PMDI_engineered,HDF,FP,1,1.0,0.6666666666666666,1.0,1.0,1,0.0,physical predicate
+PMDI_engineered,HDF,FN,10,1.0,0.6333333333333333,0.5,1.0,2,1.0,physical predicate
+PMDI_engineered,HDF,TN,7897,0.9988603267063442,0.6846903887552234,0.665062682031151,0.9347853615296948,2671,0.0,physical predicate
+PMDI_engineered,HDF,correct,7985,0.9988728866624922,0.6870381966186598,0.6687539135879774,0.927864746399499,2759,0.03189561435302646,physical predicate
+PMDI_engineered,HDF,incorrect,11,1.0,0.6363636363636364,0.5454545454545454,1.0,3,0.6666666666666666,physical predicate
+PMDI_engineered,PWF,TP,73,1.0,0.9086757990867579,1.0,0.1780821917808219,69,1.0,physical predicate
+PMDI_engineered,PWF,FP,8,1.0,0.7916666666666666,1.0,0.625,3,0.0,physical predicate
+PMDI_engineered,PWF,FN,4,1.0,0.6666666666666666,1.0,1.0,0,,physical predicate
+PMDI_engineered,PWF,TN,7911,1.0,0.7975814267054312,0.8555176336746303,0.6862596384780685,2529,0.0,physical predicate
+PMDI_engineered,PWF,correct,7984,1.0,0.7985971943887775,0.8568386773547094,0.6816132264529058,2598,0.026558891454965358,physical predicate
+PMDI_engineered,PWF,incorrect,12,1.0,0.7499999999999999,1.0,0.75,3,0.0,physical predicate
+PMDI_engineered,OSF,TP,79,1.0,1.0,1.0,0.0,79,1.0,physical predicate
+PMDI_engineered,OSF,FP,6,1.0,1.0,1.0,0.0,6,0.0,physical predicate
+PMDI_engineered,OSF,FN,1,1.0,1.0,1.0,0.0,1,1.0,physical predicate
+PMDI_engineered,OSF,TN,7910,1.0,1.0,0.9314791403286978,0.6780025284450063,2547,0.0,physical predicate
+PMDI_engineered,OSF,correct,7989,1.0,1.0,0.9321567154837902,0.671298034797847,2626,0.030083777608530083,physical predicate
+PMDI_engineered,OSF,incorrect,7,1.0,1.0,1.0,0.0,7,0.14285714285714285,physical predicate
+complete_raw,TWF,TP,16,1.0,0.3333333333333333,1.0,0.0,16,0.875,wear-risk region only
+complete_raw,TWF,FP,278,0.9964028776978417,0.3321342925659472,0.9964028776978417,0.0,278,0.9640287769784173,wear-risk region only
+complete_raw,TWF,FN,19,0.9473684210526315,0.31578947368421045,0.9473684210526315,0.0,19,0.9473684210526315,wear-risk region only
+complete_raw,TWF,TN,7683,0.988155668358714,0.32938522278623794,0.988155668358714,0.0,7683,0.04503449173499935,wear-risk region only
+complete_raw,TWF,correct,7699,0.9881802831536564,0.3293934277178854,0.9881802831536564,0.0,7699,0.04675931939212885,wear-risk region only
+complete_raw,TWF,incorrect,297,0.9932659932659933,0.3310886644219978,0.9932659932659933,0.0,297,0.9629629629629629,wear-risk region only
+complete_raw,HDF,TP,80,1.0,0.9583333333333333,1.0,0.0,80,1.0,physical predicate
+complete_raw,HDF,FP,32,1.0,0.9791666666666666,1.0,0.0,32,0.0,physical predicate
+complete_raw,HDF,FN,18,1.0,0.9814814814814814,1.0,0.0,18,1.0,physical predicate
+complete_raw,HDF,TN,7866,1.0,0.9719891516230188,1.0,0.0,7866,0.0,physical predicate
+complete_raw,HDF,correct,7946,1.0,0.9718516654081718,1.0,0.0,7946,0.010067958721369242,physical predicate
+complete_raw,HDF,incorrect,50,1.0,0.98,1.0,0.0,50,0.36,physical predicate
+complete_raw,PWF,TP,69,1.0,0.6231884057971013,1.0,0.0,69,1.0,physical predicate
+complete_raw,PWF,FP,28,1.0,0.6666666666666669,1.0,0.0,28,0.0,physical predicate
+complete_raw,PWF,FN,8,1.0,0.6666666666666666,1.0,0.0,8,1.0,physical predicate
+complete_raw,PWF,TN,7891,1.0,0.6448274405440796,1.0,0.0,7891,0.0,physical predicate
+complete_raw,PWF,correct,7960,1.0,0.6446398659966499,1.0,0.0,7960,0.008668341708542714,physical predicate
+complete_raw,PWF,incorrect,36,1.0,0.6666666666666667,1.0,0.0,36,0.2222222222222222,physical predicate
+complete_raw,OSF,TP,70,1.0,0.980952380952381,1.0,0.0,70,1.0,physical predicate
+complete_raw,OSF,FP,15,1.0,1.0,1.0,0.0,15,0.0,physical predicate
+complete_raw,OSF,FN,10,1.0,0.9666666666666666,1.0,0.0,10,1.0,physical predicate
+complete_raw,OSF,TN,7901,1.0,0.9503016495802219,1.0,0.0,7901,0.0,physical predicate
+complete_raw,OSF,correct,7971,1.0,0.9505708192196713,1.0,0.0,7971,0.008781834148789362,physical predicate
+complete_raw,OSF,incorrect,25,1.0,0.9866666666666666,1.0,0.0,25,0.4,physical predicate
+complete_engineered,TWF,TP,17,1.0,0.3333333333333333,1.0,0.0,17,0.8823529411764706,wear-risk region only
+complete_engineered,TWF,FP,354,0.9858757062146892,0.32862523540489647,0.9858757062146892,0.0,354,0.9661016949152542,wear-risk region only
+complete_engineered,TWF,FN,18,0.9444444444444444,0.31481481481481477,0.9444444444444444,0.0,18,0.9444444444444444,wear-risk region only
+complete_engineered,TWF,TN,7607,0.9886946233732089,0.32956487445773625,0.9886946233732089,0.0,7607,0.03575654002892073,wear-risk region only
+complete_engineered,TWF,correct,7624,0.9887198321091291,0.3295732773697096,0.9887198321091291,0.0,7624,0.037644281217208815,wear-risk region only
+complete_engineered,TWF,incorrect,372,0.9838709677419355,0.32795698924731187,0.9838709677419355,0.0,372,0.9650537634408602,wear-risk region only
+complete_engineered,HDF,TP,92,1.0,0.9239130434782609,1.0,0.0,92,1.0,physical predicate
+complete_engineered,HDF,FP,5,1.0,1.0,1.0,0.0,5,0.0,physical predicate
+complete_engineered,HDF,FN,6,1.0,0.7222222222222222,1.0,0.0,6,1.0,physical predicate
+complete_engineered,HDF,TN,7893,1.0,0.8923518729676083,1.0,0.0,7893,0.0,physical predicate
+complete_engineered,HDF,correct,7985,1.0,0.8927155082446254,1.0,0.0,7985,0.011521603005635567,physical predicate
+complete_engineered,HDF,incorrect,11,1.0,0.8484848484848484,1.0,0.0,11,0.5454545454545454,physical predicate
+complete_engineered,PWF,TP,71,1.0,0.5774647887323944,1.0,0.0,71,1.0,physical predicate
+complete_engineered,PWF,FP,16,1.0,0.7083333333333333,1.0,0.0,16,0.0,physical predicate
+complete_engineered,PWF,FN,6,1.0,0.7222222222222222,1.0,0.0,6,1.0,physical predicate
+complete_engineered,PWF,TN,7903,1.0,0.5910413766923952,1.0,0.0,7903,0.0,physical predicate
+complete_engineered,PWF,correct,7974,1.0,0.5909204915976923,1.0,0.0,7974,0.00890393779784299,physical predicate
+complete_engineered,PWF,incorrect,22,1.0,0.712121212121212,1.0,0.0,22,0.2727272727272727,physical predicate
+complete_engineered,OSF,TP,71,1.0,0.8215962441314554,1.0,0.0,71,1.0,physical predicate
+complete_engineered,OSF,FP,5,1.0,0.8,1.0,0.0,5,0.0,physical predicate
+complete_engineered,OSF,FN,9,1.0,0.8148148148148148,1.0,0.0,9,1.0,physical predicate
+complete_engineered,OSF,TN,7911,1.0,0.7939999157291533,1.0,0.0,7911,0.0,physical predicate
+complete_engineered,OSF,correct,7982,1.0,0.7942453854505971,1.0,0.0,7982,0.008895013781007266,physical predicate
+complete_engineered,OSF,incorrect,14,1.0,0.8095238095238095,1.0,0.0,14,0.6428571428571429,physical predicate

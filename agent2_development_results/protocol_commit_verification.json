@@ -1,0 +1,13 @@
+{
+  "repository": "melinahou/Agent-2-AI4I",
+  "commit": "aa73af6959f5ca5dfab66d8155e21557b0611ead",
+  "url": "https://raw.githubusercontent.com/melinahou/Agent-2-AI4I/aa73af6959f5ca5dfab66d8155e21557b0611ead/agent2_protocol.json",
+  "commit_time": "2027-01-01T18:10:34Z",
+  "protocol_sha256": "073d2142a6f3b15e25f86b0eb50ef8dcdd0bbad9d224cf382b72a354705f1b27",
+  "audit_reviewed": true,
+  "audit_issues": [
+    "Legacy RNF exclusion removes 1 row(s) with known-fault positives."
+  ],
+  "documented_resolution": "Revision 11 specifies the exclusion of RNF as in Agent 1. The audit identified 19 RNF exclusions, including one observation with simultaneous TWF. The resulting label counts match all expected Revision 11 counts. The original eligibility policy is therefore retained.",
+  "training_start_utc": "2027-01-01T18:31:43.504106+00:00"
+}

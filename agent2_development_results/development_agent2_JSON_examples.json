@@ -1,0 +1,1490 @@
+[
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "PMDI_raw",
+    "UDI": 161,
+    "overall_status": "diagnosis",
+    "faults": {
+      "TWF": {
+        "probability": 0.006961531682269534,
+        "hard_decision": 0,
+        "threshold": 0.14508784761901433,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": -2.175112009048462,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": 1.6891988515853882,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 0.0,
+            "SHAP_raw_margin": -0.1950381100177765,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "in_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 0.18291142991297907,
+        "hard_decision": 0,
+        "threshold": 0.39146328706706185,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": 1.828965187072754,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": 1.4545992612838745,
+            "observed": true
+          },
+          {
+            "feature": "Process_temperature_K",
+            "input_value": null,
+            "SHAP_raw_margin": -0.9467508792877197,
+            "observed": false
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 0
+      },
+      "PWF": {
+        "probability": 0.08743588177886824,
+        "hard_decision": 0,
+        "threshold": 0.37547907198703034,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": 2.908350944519043,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": null,
+            "SHAP_raw_margin": -1.3794533014297485,
+            "observed": false
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": 0.658595621585846,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "OSF": {
+        "probability": 0.9995502024006473,
+        "hard_decision": 1,
+        "threshold": 0.38164255194252833,
+        "diagnostic_status": "positive",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": 5.46833610534668,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": 5.05425500869751,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 0.0,
+            "SHAP_raw_margin": 0.46702882647514343,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "PMDI_raw",
+    "UDI": 79,
+    "overall_status": "no_known_fault",
+    "faults": {
+      "TWF": {
+        "probability": 0.0002692078097934256,
+        "hard_decision": 0,
+        "threshold": 0.14508784761901433,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": null,
+            "SHAP_raw_margin": -3.8661983013153076,
+            "observed": false
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -1.1327190399169922,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 0.0,
+            "SHAP_raw_margin": -0.1544959545135498,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 0
+      },
+      "HDF": {
+        "probability": 2.710524779231958e-05,
+        "hard_decision": 0,
+        "threshold": 0.39146328706706185,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1398.0,
+            "SHAP_raw_margin": -2.341960906982422,
+            "observed": true
+          },
+          {
+            "feature": "Process_temperature_K",
+            "input_value": null,
+            "SHAP_raw_margin": -1.5350033044815063,
+            "observed": false
+          },
+          {
+            "feature": "Air_temperature_K",
+            "input_value": null,
+            "SHAP_raw_margin": -1.1302603483200073,
+            "observed": false
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "PWF": {
+        "probability": 0.00014498317047394307,
+        "hard_decision": 0,
+        "threshold": 0.37547907198703034,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -4.780932426452637,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1398.0,
+            "SHAP_raw_margin": 0.33359643816947937,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": null,
+            "SHAP_raw_margin": -0.06819409877061844,
+            "observed": false
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      },
+      "OSF": {
+        "probability": 1.553653342010215e-05,
+        "hard_decision": 0,
+        "threshold": 0.38164255194252833,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": null,
+            "SHAP_raw_margin": -4.142498016357422,
+            "observed": false
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -1.3641140460968018,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 0.0,
+            "SHAP_raw_margin": 0.19525516033172607,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 2
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "PMDI_raw",
+    "UDI": 156,
+    "overall_status": "uncertain",
+    "faults": {
+      "TWF": {
+        "probability": 0.10308104431905844,
+        "hard_decision": 0,
+        "threshold": 0.14508784761901433,
+        "diagnostic_status": "uncertain",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 198.0,
+            "SHAP_raw_margin": 1.5698058605194092,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": 0.9521490931510925,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 2.0,
+            "SHAP_raw_margin": 0.6349722146987915,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "outside_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 0.000505411226747506,
+        "hard_decision": 0,
+        "threshold": 0.39146328706706185,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": -1.437615990638733,
+            "observed": true
+          },
+          {
+            "feature": "Process_temperature_K",
+            "input_value": null,
+            "SHAP_raw_margin": -1.2184144258499146,
+            "observed": false
+          },
+          {
+            "feature": "Air_temperature_K",
+            "input_value": null,
+            "SHAP_raw_margin": -0.7442987561225891,
+            "observed": false
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 0
+      },
+      "PWF": {
+        "probability": 0.00041983490999144256,
+        "hard_decision": 0,
+        "threshold": 0.37547907198703034,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": -3.247556686401367,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": null,
+            "SHAP_raw_margin": -0.8802700638771057,
+            "observed": false
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 198.0,
+            "SHAP_raw_margin": 0.7992538213729858,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "OSF": {
+        "probability": 1.312828887487704e-05,
+        "hard_decision": 0,
+        "threshold": 0.38164255194252833,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": -4.644331455230713,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 2.0,
+            "SHAP_raw_margin": -0.9354058504104614,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 198.0,
+            "SHAP_raw_margin": 0.12217384576797485,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "PMDI_engineered",
+    "UDI": 161,
+    "overall_status": "diagnosis",
+    "faults": {
+      "TWF": {
+        "probability": 0.01014101873659726,
+        "hard_decision": 0,
+        "threshold": 0.1303375160465313,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": 2.0059103965759277,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": -1.7273194789886475,
+            "observed": true
+          },
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 13111.2,
+            "SHAP_raw_margin": -0.32035598158836365,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "in_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 0.12370854119462142,
+        "hard_decision": 0,
+        "threshold": 0.8737285954995951,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 13111.2,
+            "SHAP_raw_margin": 2.695625066757202,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": null,
+            "SHAP_raw_margin": -0.7588036060333252,
+            "observed": false
+          },
+          {
+            "feature": "Temp_diff_K",
+            "input_value": null,
+            "SHAP_raw_margin": -0.714701771736145,
+            "observed": false
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 0
+      },
+      "PWF": {
+        "probability": 0.17785298479855066,
+        "hard_decision": 0,
+        "threshold": 0.6305662249753197,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 13111.2,
+            "SHAP_raw_margin": 2.516493082046509,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": 2.3899567127227783,
+            "observed": true
+          },
+          {
+            "feature": "Power_W",
+            "input_value": null,
+            "SHAP_raw_margin": -1.197756290435791,
+            "observed": false
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "OSF": {
+        "probability": 0.9964785064606613,
+        "hard_decision": 1,
+        "threshold": 0.3169867318535787,
+        "diagnostic_status": "positive",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 13111.2,
+            "SHAP_raw_margin": 7.242048263549805,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": 1.3722913265228271,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": 0.9846137166023254,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "PMDI_engineered",
+    "UDI": 79,
+    "overall_status": "no_known_fault",
+    "faults": {
+      "TWF": {
+        "probability": 0.00020766192450570977,
+        "hard_decision": 0,
+        "threshold": 0.1303375160465313,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": null,
+            "SHAP_raw_margin": -3.0681748390197754,
+            "observed": false
+          },
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": null,
+            "SHAP_raw_margin": -1.6502685546875,
+            "observed": false
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -0.9110111594200134,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 0
+      },
+      "HDF": {
+        "probability": 8.74025739493666e-05,
+        "hard_decision": 0,
+        "threshold": 0.8737285954995951,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1398.0,
+            "SHAP_raw_margin": -1.9960212707519531,
+            "observed": true
+          },
+          {
+            "feature": "Temp_diff_K",
+            "input_value": null,
+            "SHAP_raw_margin": -1.2637087106704712,
+            "observed": false
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -1.0763695240020752,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "PWF": {
+        "probability": 7.132721916874544e-05,
+        "hard_decision": 0,
+        "threshold": 0.6305662249753197,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Power_W",
+            "input_value": 7539.508209350144,
+            "SHAP_raw_margin": -2.4662322998046875,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -1.7763012647628784,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1398.0,
+            "SHAP_raw_margin": 0.2574465274810791,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      },
+      "OSF": {
+        "probability": 0.0001284149648577693,
+        "hard_decision": 0,
+        "threshold": 0.3169867318535787,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": null,
+            "SHAP_raw_margin": -3.331803798675537,
+            "observed": false
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": null,
+            "SHAP_raw_margin": -0.9467161297798157,
+            "observed": false
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -0.5976464748382568,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 1
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "PMDI_engineered",
+    "UDI": 156,
+    "overall_status": "uncertain",
+    "faults": {
+      "TWF": {
+        "probability": 0.09036958637221312,
+        "hard_decision": 0,
+        "threshold": 0.1303375160465313,
+        "diagnostic_status": "uncertain",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 198.0,
+            "SHAP_raw_margin": 1.3150079250335693,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": 1.047493577003479,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 2.0,
+            "SHAP_raw_margin": 0.5691505670547485,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "outside_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 0.0002685902683305761,
+        "hard_decision": 0,
+        "threshold": 0.8737285954995951,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": null,
+            "SHAP_raw_margin": -1.363423466682434,
+            "observed": false
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": -1.2692700624465942,
+            "observed": true
+          },
+          {
+            "feature": "Temp_diff_K",
+            "input_value": null,
+            "SHAP_raw_margin": -1.1081041097640991,
+            "observed": false
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 0
+      },
+      "PWF": {
+        "probability": 0.00012954187352368492,
+        "hard_decision": 0,
+        "threshold": 0.6305662249753197,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Power_W",
+            "input_value": null,
+            "SHAP_raw_margin": -2.0463359355926514,
+            "observed": false
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": -1.3555430173873901,
+            "observed": true
+          },
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 3920.4,
+            "SHAP_raw_margin": -1.0376888513565063,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_evaluable",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "OSF": {
+        "probability": 6.458803937041155e-05,
+        "hard_decision": 0,
+        "threshold": 0.3169867318535787,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 3920.4,
+            "SHAP_raw_margin": -2.5461533069610596,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": -1.417070984840393,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 2.0,
+            "SHAP_raw_margin": -0.9828115105628967,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "complete_raw",
+    "UDI": 161,
+    "overall_status": "diagnosis",
+    "faults": {
+      "TWF": {
+        "probability": 0.015785009929307967,
+        "hard_decision": 0,
+        "threshold": 0.03637743427937109,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": -2.537609577178955,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": 1.6956290006637573,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1282.0,
+            "SHAP_raw_margin": 1.0444999933242798,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "in_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 0.007195792676433301,
+        "hard_decision": 0,
+        "threshold": 0.49600204692847427,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.4,
+            "SHAP_raw_margin": -5.555518627166748,
+            "observed": true
+          },
+          {
+            "feature": "Process_temperature_K",
+            "input_value": 308.2,
+            "SHAP_raw_margin": 2.199293851852417,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1282.0,
+            "SHAP_raw_margin": 1.6397807598114014,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      },
+      "PWF": {
+        "probability": 0.017981568651962106,
+        "hard_decision": 0,
+        "threshold": 0.18383748171977665,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1282.0,
+            "SHAP_raw_margin": -1.7400885820388794,
+            "observed": true
+          },
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.4,
+            "SHAP_raw_margin": 1.0215929746627808,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": 0.6896026134490967,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      },
+      "OSF": {
+        "probability": 0.999270265371776,
+        "hard_decision": 1,
+        "threshold": 0.39603546702840886,
+        "diagnostic_status": "positive",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": 5.657250881195068,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": 4.065412998199463,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 0.0,
+            "SHAP_raw_margin": 0.6225684285163879,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "complete_raw",
+    "UDI": 79,
+    "overall_status": "no_known_fault",
+    "faults": {
+      "TWF": {
+        "probability": 0.0004890670892540789,
+        "hard_decision": 0,
+        "threshold": 0.03637743427937109,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 0.0,
+            "SHAP_raw_margin": -2.6101181507110596,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -1.6161504983901978,
+            "observed": true
+          },
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.8,
+            "SHAP_raw_margin": -0.6032904982566833,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "outside_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 0.0005512459709343375,
+        "hard_decision": 0,
+        "threshold": 0.49600204692847427,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.8,
+            "SHAP_raw_margin": -3.6436283588409424,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1398.0,
+            "SHAP_raw_margin": -2.7308852672576904,
+            "observed": true
+          },
+          {
+            "feature": "Process_temperature_K",
+            "input_value": 308.9,
+            "SHAP_raw_margin": 1.4702507257461548,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      },
+      "PWF": {
+        "probability": 0.0003528677884236455,
+        "hard_decision": 0,
+        "threshold": 0.18383748171977665,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -4.228443622589111,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1398.0,
+            "SHAP_raw_margin": 0.35627394914627075,
+            "observed": true
+          },
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.8,
+            "SHAP_raw_margin": 0.2200317531824112,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      },
+      "OSF": {
+        "probability": 3.020639305140024e-05,
+        "hard_decision": 0,
+        "threshold": 0.39603546702840886,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 0.0,
+            "SHAP_raw_margin": -4.3248796463012695,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 51.5,
+            "SHAP_raw_margin": -1.0559284687042236,
+            "observed": true
+          },
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.8,
+            "SHAP_raw_margin": 0.4464949071407318,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "complete_raw",
+    "UDI": 156,
+    "overall_status": "uncertain",
+    "faults": {
+      "TWF": {
+        "probability": 0.038443290112169,
+        "hard_decision": 1,
+        "threshold": 0.03637743427937109,
+        "diagnostic_status": "uncertain",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": 0.9072630405426025,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 198.0,
+            "SHAP_raw_margin": 0.5332582592964172,
+            "observed": true
+          },
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.4,
+            "SHAP_raw_margin": 0.5091617107391357,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "outside_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 0.00017093061327959675,
+        "hard_decision": 0,
+        "threshold": 0.49600204692847427,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.4,
+            "SHAP_raw_margin": -3.530066728591919,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1987.0,
+            "SHAP_raw_margin": -2.660734176635742,
+            "observed": true
+          },
+          {
+            "feature": "Process_temperature_K",
+            "input_value": 308.2,
+            "SHAP_raw_margin": 1.2700843811035156,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      },
+      "PWF": {
+        "probability": 0.0014872062430744024,
+        "hard_decision": 0,
+        "threshold": 0.18383748171977665,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": -3.6081106662750244,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1987.0,
+            "SHAP_raw_margin": 0.8898770213127136,
+            "observed": true
+          },
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.4,
+            "SHAP_raw_margin": 0.7952442765235901,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      },
+      "OSF": {
+        "probability": 1.2011788059445407e-05,
+        "hard_decision": 0,
+        "threshold": 0.39603546702840886,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_Nm",
+            "input_value": 19.8,
+            "SHAP_raw_margin": -3.7662465572357178,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 2.0,
+            "SHAP_raw_margin": -1.333115577697754,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 198.0,
+            "SHAP_raw_margin": -0.5325366258621216,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 3,
+        "top3_observed_rule_relevant_count": 3
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "complete_engineered",
+    "UDI": 161,
+    "overall_status": "diagnosis",
+    "faults": {
+      "TWF": {
+        "probability": 0.01085866526323057,
+        "hard_decision": 0,
+        "threshold": 0.0341525102841924,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Power_W",
+            "input_value": 8149.019072048613,
+            "SHAP_raw_margin": -2.0719103813171387,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": 1.6114342212677002,
+            "observed": true
+          },
+          {
+            "feature": "Torque_Nm",
+            "input_value": 60.7,
+            "SHAP_raw_margin": -0.564680814743042,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "in_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 0.0003679499870173347,
+        "hard_decision": 0,
+        "threshold": 0.7867097410308961,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Temp_diff_K",
+            "input_value": 9.800000000000011,
+            "SHAP_raw_margin": -4.351414203643799,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1282.0,
+            "SHAP_raw_margin": 1.2788337469100952,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 216.0,
+            "SHAP_raw_margin": -0.3374510705471039,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      },
+      "PWF": {
+        "probability": 0.0001810402482945148,
+        "hard_decision": 0,
+        "threshold": 0.2879677140504197,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Power_W",
+            "input_value": 8149.019072048613,
+            "SHAP_raw_margin": -3.3194706439971924,
+            "observed": true
+          },
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 13111.2,
+            "SHAP_raw_margin": -0.5795603394508362,
+            "observed": true
+          },
+          {
+            "feature": "Process_temperature_K",
+            "input_value": 308.2,
+            "SHAP_raw_margin": 0.30025869607925415,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "OSF": {
+        "probability": 0.9971802233138616,
+        "hard_decision": 1,
+        "threshold": 0.6724390707039025,
+        "diagnostic_status": "positive",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 13111.2,
+            "SHAP_raw_margin": 7.4820427894592285,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 0.0,
+            "SHAP_raw_margin": 1.0891121625900269,
+            "observed": true
+          },
+          {
+            "feature": "Power_W",
+            "input_value": 8149.019072048613,
+            "SHAP_raw_margin": 0.9676466584205627,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "complete_engineered",
+    "UDI": 79,
+    "overall_status": "no_known_fault",
+    "faults": {
+      "TWF": {
+        "probability": 0.00042349300824633183,
+        "hard_decision": 0,
+        "threshold": 0.0341525102841924,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 0.0,
+            "SHAP_raw_margin": -2.181105136871338,
+            "observed": true
+          },
+          {
+            "feature": "Power_W",
+            "input_value": 7539.508209350144,
+            "SHAP_raw_margin": -1.2002555131912231,
+            "observed": true
+          },
+          {
+            "feature": "Air_temperature_K",
+            "input_value": 298.8,
+            "SHAP_raw_margin": -0.6049569249153137,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "outside_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 0.00018109876260627002,
+        "hard_decision": 0,
+        "threshold": 0.7867097410308961,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Temp_diff_K",
+            "input_value": 10.099999999999966,
+            "SHAP_raw_margin": -2.522952079772949,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1398.0,
+            "SHAP_raw_margin": -2.329407215118408,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 0.0,
+            "SHAP_raw_margin": 0.6223015189170837,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      },
+      "PWF": {
+        "probability": 0.00031072389372934747,
+        "hard_decision": 0,
+        "threshold": 0.2879677140504197,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Power_W",
+            "input_value": 7539.508209350144,
+            "SHAP_raw_margin": -3.573439359664917,
+            "observed": true
+          },
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 0.0,
+            "SHAP_raw_margin": 0.5634653568267822,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 0.0,
+            "SHAP_raw_margin": -0.23580573499202728,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "OSF": {
+        "probability": 0.0001289077992957175,
+        "hard_decision": 0,
+        "threshold": 0.6724390707039025,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 0.0,
+            "SHAP_raw_margin": -3.6077218055725098,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 0.0,
+            "SHAP_raw_margin": -0.8996722102165222,
+            "observed": true
+          },
+          {
+            "feature": "Power_W",
+            "input_value": 7539.508209350144,
+            "SHAP_raw_margin": -0.6913302540779114,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      }
+    }
+  },
+  {
+    "scope": "cross-fitted development example, not deployable inference",
+    "experiment": "complete_engineered",
+    "UDI": 156,
+    "overall_status": "uncertain",
+    "faults": {
+      "TWF": {
+        "probability": 0.04274363278842408,
+        "hard_decision": 1,
+        "threshold": 0.0341525102841924,
+        "diagnostic_status": "uncertain",
+        "top3_SHAP": [
+          {
+            "feature": "Power_W",
+            "input_value": 4119.9474377707265,
+            "SHAP_raw_margin": 0.7791444063186646,
+            "observed": true
+          },
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 3920.4,
+            "SHAP_raw_margin": -0.5567955374717712,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 198.0,
+            "SHAP_raw_margin": 0.5324461460113525,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "outside_wear_risk_region",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "HDF": {
+        "probability": 3.478518926073099e-05,
+        "hard_decision": 0,
+        "threshold": 0.7867097410308961,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Temp_diff_K",
+            "input_value": 9.800000000000011,
+            "SHAP_raw_margin": -2.575270175933838,
+            "observed": true
+          },
+          {
+            "feature": "Rotational_speed_rpm",
+            "input_value": 1987.0,
+            "SHAP_raw_margin": -2.3173611164093018,
+            "observed": true
+          },
+          {
+            "feature": "Tool_wear_min",
+            "input_value": 198.0,
+            "SHAP_raw_margin": -0.3049931824207306,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      },
+      "PWF": {
+        "probability": 9.385369769679236e-05,
+        "hard_decision": 0,
+        "threshold": 0.2879677140504197,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Power_W",
+            "input_value": 4119.9474377707265,
+            "SHAP_raw_margin": -3.1943209171295166,
+            "observed": true
+          },
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 3920.4,
+            "SHAP_raw_margin": -0.797633171081543,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 2.0,
+            "SHAP_raw_margin": -0.4839453101158142,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 1,
+        "top3_observed_rule_relevant_count": 1
+      },
+      "OSF": {
+        "probability": 0.00010329909636848334,
+        "hard_decision": 0,
+        "threshold": 0.6724390707039025,
+        "diagnostic_status": "negative",
+        "top3_SHAP": [
+          {
+            "feature": "Torque_x_Wear",
+            "input_value": 3920.4,
+            "SHAP_raw_margin": -2.73429536819458,
+            "observed": true
+          },
+          {
+            "feature": "Type",
+            "input_value": 2.0,
+            "SHAP_raw_margin": -1.137690782546997,
+            "observed": true
+          },
+          {
+            "feature": "Power_W",
+            "input_value": 4119.9474377707265,
+            "SHAP_raw_margin": -0.8704569339752197,
+            "observed": true
+          }
+        ],
+        "physical_rule_state": "not_satisfied",
+        "top3_rule_relevant_count": 2,
+        "top3_observed_rule_relevant_count": 2
+      }
+    }
+  }
+]
