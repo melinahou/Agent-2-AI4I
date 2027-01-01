@@ -1,0 +1,15 @@
+method,label,score,bin,bin_low,bin_high,count,mean_probability,observed_positive_fraction
+baseline_fixed_mask,TWF,raw,0,0.0,0.1,7996,0.0,0.0043771885942971486
+baseline_fixed_mask,TWF,calibrated_or_fixed,0,0.0,0.1,7996,0.0,0.0043771885942971486
+baseline_fixed_mask,HDF,raw,0,0.0,0.1,5234,0.0,0.0015284677111196026
+baseline_fixed_mask,HDF,raw,9,0.9,1.0,2762,1.0,0.03258508327299059
+baseline_fixed_mask,HDF,calibrated_or_fixed,0,0.0,0.1,5234,0.0,0.0015284677111196026
+baseline_fixed_mask,HDF,calibrated_or_fixed,9,0.9,1.0,2762,1.0,0.03258508327299059
+baseline_fixed_mask,PWF,raw,0,0.0,0.1,5395,0.0,0.0014828544949026877
+baseline_fixed_mask,PWF,raw,9,0.9,1.0,2601,1.0,0.0265282583621684
+baseline_fixed_mask,PWF,calibrated_or_fixed,0,0.0,0.1,5395,0.0,0.0014828544949026877
+baseline_fixed_mask,PWF,calibrated_or_fixed,9,0.9,1.0,2601,1.0,0.0265282583621684
+baseline_fixed_mask,OSF,raw,0,0.0,0.1,5363,0.0,0.0
+baseline_fixed_mask,OSF,raw,9,0.9,1.0,2633,1.0,0.030383592859855677
+baseline_fixed_mask,OSF,calibrated_or_fixed,0,0.0,0.1,5363,0.0,0.0
+baseline_fixed_mask,OSF,calibrated_or_fixed,9,0.9,1.0,2633,1.0,0.030383592859855677

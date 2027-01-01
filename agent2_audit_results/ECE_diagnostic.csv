@@ -1,0 +1,9 @@
+method,label,score,ECE_10_equal_width
+baseline_fixed_mask,TWF,raw,0.0043771885942971486
+baseline_fixed_mask,TWF,p,0.0043771885942971486
+baseline_fixed_mask,HDF,raw,0.33516758379189593
+baseline_fixed_mask,HDF,p,0.33516758379189593
+baseline_fixed_mask,PWF,raw,0.3176588294147073
+baseline_fixed_mask,PWF,p,0.3176588294147073
+baseline_fixed_mask,OSF,raw,0.31928464232116055
+baseline_fixed_mask,OSF,p,0.31928464232116055

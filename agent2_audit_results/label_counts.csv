@@ -1,0 +1,5 @@
+scope,rows,TWF,HDF,PWF,OSF,RNF,any_known_fault,multiple_known_faults,multiple_including_RNF
+All source rows (structural aggregate),10000,46,115,95,98,19,330,23,24
+All eligible rows (structural aggregate),9981,45,115,95,98,0,329,23,23
+Development before exclusion,8008,36,98,77,80,12,273,17,18
+Development eligible,7996,35,98,77,80,0,272,17,17

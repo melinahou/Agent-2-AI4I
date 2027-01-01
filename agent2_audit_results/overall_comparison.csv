@@ -1,0 +1,6 @@
+method,label,metric,value,ci95_low,ci95_high,valid_bootstrap,requested_bootstrap
+baseline_fixed_mask,overall,macro_F1,0.043360840076760186,0.03261410969150544,0.05429763037003621,2000,2000
+baseline_fixed_mask,overall,macro_AP,0.022614733526197063,0.017173258567438926,0.02822608261785729,2000,2000
+baseline_fixed_mask,overall,exact_match,0.027763881940970486,0.020658746298534928,0.03519288226320639,2000,2000
+baseline_fixed_mask,overall,uncertain_fraction,0.0,0.0,0.0,2000,2000
+baseline_fixed_mask,overall,diagnostic_coverage,1.0,1.0,1.0,2000,2000

@@ -1,0 +1,4 @@
+method,status,rows,true_any_known_fault_rows,true_no_known_fault_rows
+baseline_fixed_mask,diagnosis,7996,272,7724
+baseline_fixed_mask,no_known_fault,0,0,0
+baseline_fixed_mask,uncertain,0,0,0

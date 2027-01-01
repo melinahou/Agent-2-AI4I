@@ -1,0 +1,4 @@
+scope,matching_known_fault_rows,any_known_fault_rows,conditional_hit_fraction
+Full source / aggregate reference,287,330,0.8696969696969697
+All eligible / aggregate reference,287,329,0.8723404255319149
+Eligible development,239,272,0.8786764705882353

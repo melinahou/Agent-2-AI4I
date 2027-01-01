@@ -1,0 +1,10 @@
+scope,mask,TWF,HDF,PWF,OSF,measurements,rows
+Full source / aggregate audit,00011,46,6,12,98,Torque + wear,3321
+Full source / aggregate audit,00110,0,3,83,0,Speed + torque,3242
+Full source / aggregate audit,11100,0,106,0,0,Temperatures + speed,3437
+All eligible / aggregate audit,00011,45,6,12,98,Torque + wear,3314
+All eligible / aggregate audit,00110,0,3,83,0,Speed + torque,3234
+All eligible / aggregate audit,11100,0,106,0,0,Temperatures + speed,3433
+Eligible development,00011,35,5,8,80,Torque + wear,2633
+Eligible development,00110,0,3,69,0,Speed + torque,2601
+Eligible development,11100,0,90,0,0,Temperatures + speed,2762

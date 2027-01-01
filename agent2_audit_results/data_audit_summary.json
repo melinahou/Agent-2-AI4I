@@ -1,0 +1,19 @@
+{
+  "matched_UDI": 10000,
+  "development_rows": 7996,
+  "heldout_rows_structural": 1985,
+  "full_multiple_known": 23,
+  "full_multiple_including_RNF": 24,
+  "legacy_excluded_rows": 19,
+  "known_fault_rows_removed": 1,
+  "known_label_positives_removed": {
+    "TWF": 1,
+    "HDF": 0,
+    "PWF": 0,
+    "OSF": 0
+  },
+  "rnf_mask_disagreements": 0,
+  "issues_requiring_review": [
+    "Legacy RNF exclusion removes 1 row(s) with known-fault positives."
+  ]
+}

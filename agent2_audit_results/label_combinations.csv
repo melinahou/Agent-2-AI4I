@@ -1,0 +1,43 @@
+scope,combination,fault_count,rows
+Full structural / 5 labels,None,0,9652
+Full structural / 5 labels,RNF,1,18
+Full structural / 5 labels,OSF,1,78
+Full structural / 5 labels,PWF,1,80
+Full structural / 5 labels,PWF+OSF,2,11
+Full structural / 5 labels,HDF,1,106
+Full structural / 5 labels,HDF+OSF,2,6
+Full structural / 5 labels,HDF+PWF,2,3
+Full structural / 5 labels,TWF,1,42
+Full structural / 5 labels,TWF+RNF,2,1
+Full structural / 5 labels,TWF+OSF,2,2
+Full structural / 5 labels,TWF+PWF+OSF,3,1
+Full structural / 4 targets,None,0,9670
+Full structural / 4 targets,OSF,1,78
+Full structural / 4 targets,PWF,1,80
+Full structural / 4 targets,PWF+OSF,2,11
+Full structural / 4 targets,HDF,1,106
+Full structural / 4 targets,HDF+OSF,2,6
+Full structural / 4 targets,HDF+PWF,2,3
+Full structural / 4 targets,TWF,1,43
+Full structural / 4 targets,TWF+OSF,2,2
+Full structural / 4 targets,TWF+PWF+OSF,3,1
+Eligible structural / 4 targets,None,0,9652
+Eligible structural / 4 targets,OSF,1,78
+Eligible structural / 4 targets,PWF,1,80
+Eligible structural / 4 targets,PWF+OSF,2,11
+Eligible structural / 4 targets,HDF,1,106
+Eligible structural / 4 targets,HDF+OSF,2,6
+Eligible structural / 4 targets,HDF+PWF,2,3
+Eligible structural / 4 targets,TWF,1,42
+Eligible structural / 4 targets,TWF+OSF,2,2
+Eligible structural / 4 targets,TWF+PWF+OSF,3,1
+Development / 4 targets,None,0,7724
+Development / 4 targets,OSF,1,66
+Development / 4 targets,PWF,1,66
+Development / 4 targets,PWF+OSF,2,7
+Development / 4 targets,HDF,1,90
+Development / 4 targets,HDF+OSF,2,5
+Development / 4 targets,HDF+PWF,2,3
+Development / 4 targets,TWF,1,33
+Development / 4 targets,TWF+OSF,2,1
+Development / 4 targets,TWF+PWF+OSF,3,1

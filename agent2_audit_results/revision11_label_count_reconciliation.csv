@@ -1,0 +1,9 @@
+scope,label,R11_expected,observed,difference
+development,TWF,35,35,0
+development,HDF,98,98,0
+development,PWF,77,77,0
+development,OSF,80,80,0
+all_eligible,TWF,45,45,0
+all_eligible,HDF,115,115,0
+all_eligible,PWF,95,95,0
+all_eligible,OSF,98,98,0
