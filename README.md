@@ -29,10 +29,9 @@ The framework combines:
 Maintenance cost optimization, prioritization and scheduling
 are reserved for Agent 3.
 
-**Current development stage:** Revision 11 — Data audit
-completed. Model training and official test evaluation
-remain pending.
-
+**Current development stage:** Revision 11 — Data audit,
+development experiments and TreeSHAP evaluation completed.
+Official test evaluation remains pending supervisor approval.
 ---
 
 ## 2. Multi-Agent Architecture
@@ -161,7 +160,7 @@ in the development protocol.
 
 ### 4.4 Evaluation Metrics
 
-Diagnostic performance will be evaluated using:
+Diagnostic performance is evaluated using:
 
 - Precision.
 - Recall.
@@ -178,9 +177,9 @@ System-level bootstrap repetitions with seed 42.
 
 ## 5. Predictive Models & Explainability
 
-The proposed diagnostic architecture consists of four
-independent binary XGBoost classifiers, one for each
-fault type.
+The diagnostic architecture uses four independent binary
+XGBoost classifiers per experimental configuration,
+one for each fault type.
 
 This architecture allows simultaneous fault predictions
 without restricting observations to a single fault class.
@@ -199,20 +198,24 @@ failure rule.
 
 ### 5.2 TreeSHAP Analysis
 
-The development notebook implements TreeSHAP analysis
-for the four diagnostic classifiers.
+TreeSHAP analysis was performed on the outer-validation
+predictions of all four experimental configurations.
 
-The planned evaluation compares the most influential
-features against the corresponding physical fault rules,
-separately for correct and incorrect predictions.
+The most influential features were compared against the
+corresponding physical fault rules, separately for
+correct and incorrect diagnostic decisions.
 
-Model training and SHAP evaluation remain pending.
+A total of 127,936 fault-specific explanations were exported.
 
+SHAP feature relevance and physical-rule satisfaction
+are evaluated separately.
+
+No causal interpretation of SHAP contributions is assumed.
 ---
 
 ## 6. Diagnostic Output & Uncertainty
 
-The proposed Agent 2 diagnostic interface supports:
+The development-stage Agent 2 diagnostic interface supports:
 
 - Per-label fault probabilities.
 - Independent fault decisions.
@@ -224,9 +227,9 @@ Three overall diagnostic statuses are defined:
 
 | Status | Description |
 |---|---|
-| diagnosis | At least one confidently identified known fault |
-| no_known_fault | No known fault is confidently identified, with all labels classified as negative |
-| uncertain | At least one fault decision requires further review |
+| diagnosis | At least one confidently positive fault label and no uncertain labels |
+| no_known_fault | All four fault labels are classified as negative |
+| uncertain | At least one fault label requires further review |
 
 The proposed uncertainty mechanism is a decision-margin
 heuristic, not a conformal prediction guarantee.
@@ -288,9 +291,137 @@ development observations is:
 | Macro Average Precision | 0.0226 | 0.0172–0.0282 |
 | Exact Match | 0.0278 | 0.0207–0.0352 |
 
-These results establish the initial baseline.
-No trained XGBoost results or official test metrics
-are reported at this stage.
+These results establish the initial baseline for the
+subsequent XGBoost development experiments.
+
+### 7.4 Development Model Comparison
+
+Four experimental configurations were evaluated using
+identical development observations and grouped folds.
+
+| Method | Macro-F1 | Macro AP | Exact Match |
+|---|---:|---:|---:|
+| Fixed missingness-only baseline | 0.0434 | 0.0226 | 0.0278 |
+| Learned PMDI mask baseline | 0.0498 | 0.0241 | 0.0248 |
+| Complete-data prevalence baseline | 0.0180 | 0.0088 | 0.0000 |
+| PMDI raw | 0.6903 | 0.7273 | 0.9766 |
+| PMDI engineered | 0.7724 | 0.7717 | 0.9836 |
+| Complete raw | 0.6252 | 0.6448 | 0.9505 |
+| Complete engineered | 0.7009 | 0.7401 | 0.9490 |
+
+The PMDI engineered configuration achieves the highest
+observed Macro-F1 and Macro Average Precision.
+
+All four XGBoost configurations outperform the evaluated
+missingness-only baselines in Macro-F1 and Macro AP,
+with positive paired 95% confidence intervals.
+
+The engineered features improve Macro-F1 in both
+measurement configurations.
+
+However, the higher PMDI performance may still be
+partially influenced by informative sensor missingness.
+
+No final deployment configuration has been frozen.
+
+#### Statistical Evaluation
+
+| Configuration | Macro-F1 95% CI |
+|---|---:|
+| Fixed missingness-only baseline | 0.0326–0.0543 |
+| Learned PMDI mask baseline | 0.0390–0.0607 |
+| Complete-data prevalence baseline | 0.0138–0.0225 |
+| PMDI raw | 0.6298–0.7314 |
+| PMDI engineered | 0.7430–0.7999 |
+| Complete raw | 0.5768–0.6597 |
+| Complete engineered | 0.6736–0.7225 |
+
+Confidence intervals are estimated using 2,000
+System-level bootstrap repetitions with seed 42.
+
+As an additional descriptive check, predicting no known
+fault for every observation would achieve an exact match
+of 96.60%, but would fail to identify positive fault labels.
+
+Consequently, exact match must be interpreted alongside
+fault-specific metrics and Macro-F1.
+
+### 7.5 Fault-Specific Diagnostic Performance
+
+The following table summarizes the F1-score of each
+fault type across all experimental configurations.
+
+| Method | TWF | HDF | PWF | OSF |
+|---|---:|---:|---:|---:|
+| Fixed missingness-only baseline | 0.0000 | 0.0629 | 0.0515 | 0.0590 |
+| Learned PMDI mask baseline | 0.0258 | 0.0629 | 0.0515 | 0.0590 |
+| Complete-data prevalence baseline | 0.0088 | 0.0242 | 0.0191 | 0.0198 |
+| PMDI raw | 0.2933 | 0.7039 | 0.8447 | 0.9193 |
+| PMDI engineered | 0.2667 | 0.9412 | 0.9241 | 0.9576 |
+| Complete raw | 0.0973 | 0.7619 | 0.7931 | 0.8485 |
+| Complete engineered | 0.0837 | 0.9436 | 0.8659 | 0.9103 |
+
+HDF, PWF and OSF achieve substantially higher diagnostic
+performance than TWF.
+
+TWF remains difficult to predict due to its stochastic
+failure mechanism and limited positive observations.
+
+Detailed precision, recall, F1-score and PR-AUC results
+for all methods are available in
+`agent2_development_results/per_label_comparison.csv`.
+
+### 7.6 TreeSHAP and Physical Rule Agreement
+
+TreeSHAP explanations were generated exclusively for
+outer-validation observations.
+
+A total of 127,936 fault-specific explanations were exported.
+
+The following table presents the mean proportion of the
+three highest-ranked SHAP features associated with the
+corresponding physical fault rule, for the complete
+engineered configuration.
+
+| Fault | True Positives | Feature Relevance (TP) | False Positives | Feature Relevance (FP) |
+|---|---:|---:|---:|---:|
+| TWF | 17 | 33.3% | 354 | 32.9% |
+| HDF | 92 | 92.4% | 5 | 100.0% |
+| PWF | 71 | 57.7% | 16 | 70.8% |
+| OSF | 71 | 82.2% | 5 | 80.0% |
+
+For the complete engineered configuration, the physical
+fault predicates are satisfied in all correctly detected
+HDF, PWF and OSF cases.
+
+The TWF wear-risk region is not a deterministic fault rule.
+
+Feature relevance alone does not establish a correct
+diagnosis or causal interpretation. Relevant SHAP features
+may also appear in false-positive predictions.
+
+Full results, including true negatives, false negatives
+and missing-measurement explanations, are available in
+`agent2_development_results/SHAP_rule_agreement.csv`.
+
+### 7.7 Diagnostic Uncertainty
+
+The diagnostic status distribution for the PMDI engineered
+configuration is:
+
+| Diagnostic Status | Observations | True Known-Fault Cases |
+|---|---:|---:|
+| diagnosis | 265 | 214 |
+| no_known_fault | 7,594 | 8 |
+| uncertain | 137 | 50 |
+| Total | 7,996 | 272 |
+
+The uncertainty rate is 1.71%.
+
+The diagnostic status mechanism does not guarantee
+error-free diagnosis or absence of known faults.
+
+The official Agent 2 test remains locked.
 
 ---
 
@@ -314,6 +445,30 @@ The folder contains:
 Detailed file descriptions are available in the
 [Audit Results Documentation](agent2_audit_results/README.md).
 
+### 8.2 Development Results
+
+**Directory:** `agent2_development_results/`
+
+The folder contains:
+
+- Development out-of-fold predictions.
+- XGBoost model comparison results.
+- Per-label diagnostic performance metrics.
+- System-level bootstrap confidence intervals.
+- Paired baseline comparisons.
+- Probability reliability diagnostics.
+- Diagnostic uncertainty analysis.
+- TreeSHAP explanations and physical-rule agreement.
+- Development JSON output examples.
+- Scientific figures in PNG, PDF and SVG formats.
+- Protocol commit verification and SHA-256 integrity records.
+
+A total of 51 exported files are included, with
+50/50 recorded SHA-256 integrity checks successfully verified.
+
+Detailed file descriptions are available in the
+[Development Results Documentation](agent2_development_results/README.md).
+
 ---
 
 ## 9. Repository Structure & Usage
@@ -328,6 +483,10 @@ Agent-2-AI4I/
 |-- agent2_audit_results/
 |   |-- README.md
 |   |-- Audit results and verification files
+|-- agent2_development_results/
+|   |-- figures/
+|   |-- README.md
+|   |-- Development results and verification files
 |-- RESPONSE_TO_PROFESSOR.md
 |-- README.md
 ```
@@ -337,6 +496,7 @@ Agent-2-AI4I/
 | `Agent_2_AI4I.ipynb` | Experimental development notebook |
 | `agent2_protocol.json` | Pre-registered experimental protocol |
 | `agent2_audit_results/` | Dataset audit and baseline results |
+| `agent2_development_results/` | Model development results, statistical evaluation, SHAP analysis and scientific figures |
 | `RESPONSE_TO_PROFESSOR.md` | Supervisor feedback and methodological revisions |
 | `README.md` | Project documentation |
 
@@ -346,15 +506,19 @@ The notebook runs in Google Colab.
 
 1. Open `Agent_2_AI4I.ipynb`.
 2. Upload `agent2_protocol.json` to the Colab Files directory.
-3. Execute the notebook sequentially.
-4. Download the generated audit results archive.
+3. Select the required execution mode.
+4. Execute the notebook sequentially.
+5. Download the automatically generated results archive.
 
 The datasets are downloaded automatically.
 
-Model training remains disabled by default until the
-pre-registration and data audit have been verified
-and any audit issues have been resolved.
+Two execution modes are supported:
 
+- Audit-only mode.
+- Development model training and evaluation mode.
+
+The development experiments have been completed.
+The notebook does not implement official test evaluation.
 ---
 
 ## 10. Scientific Limitations & Future Work
@@ -373,13 +537,12 @@ and any audit issues have been resolved.
 
 ### 10.2 Future Work
 
-- Development-only training of the four XGBoost classifiers.
-- Comparison of partial and complete measurement configurations.
-- Diagnostic probability and uncertainty assessment.
-- TreeSHAP and physical rule agreement evaluation.
+- Supervisor review of the development results.
+- Final diagnostic configuration selection and freezing.
 - Official test evaluation after supervisor approval.
 - Standalone Agent 2 deployment package.
 - Integration with Agents 1 and 3.
+- Validation under real-world industrial conditions.
 
 ---
 
