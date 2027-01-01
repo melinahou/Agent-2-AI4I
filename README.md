@@ -576,9 +576,9 @@ The notebook does not implement official test evaluation.
 
 ## 11. References
 
-- AI4I 2020 Predictive Maintenance Dataset.
-  [UCI Machine Learning Repository](https://doi.org/10.24432/C5HS5C).
-- Lebbie et al. (2026). Hidden Faults Under Partial Sensor
+- Lebbie, C., Langa Júnior, J. da C. E., Mkaliainga, M. S.,
+  & Jalloh, C. I. (2026). Hidden Faults Under Partial Sensor
   Acquisition: Revisiting the AI4I-PMDI Benchmark and the
-  Value of Machine History.
-  [DOI: 10.58970/JSR.1258](https://doi.org/10.58970/JSR.1258).
+  Value of Machine History. *Journal of Scientific Reports,
+  15*(1), 415–434.
+  https://doi.org/10.58970/JSR.1258
