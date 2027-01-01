@@ -423,6 +423,34 @@ error-free diagnosis or absence of known faults.
 
 The official Agent 2 test remains locked.
 
+### 7.8 Relation to Previous Research
+
+Lebbie et al. (2026) identified a relationship between
+sensor acquisition patterns and recorded fault types
+in the AI4I-PMDI benchmark.
+
+Their binary fault detection experiments reported
+higher PR-AUC on the published PMDI dataset (0.878)
+than on the complete dataset (0.778).
+
+The present multi-label experiments exhibit a similar
+trend, with PMDI engineered achieving a Macro AP of
+0.7717 compared with 0.7401 for complete engineered.
+
+However, these numerical results are not directly
+comparable because the classification objectives
+and evaluation protocols differ.
+
+Unlike the single diagnostic label used in the published
+PMDI audit, the present work reconstructs simultaneous
+fault labels from the original AI4I dataset.
+
+Evaluation under alternative inspection schedules
+and the incorporation of historical sensor readings
+remain potential directions for future research.
+
+Reference: [Lebbie et al. (2026)](https://doi.org/10.58970/JSR.1258).
+
 ---
 
 ## 8. Exported Results & Artifacts
